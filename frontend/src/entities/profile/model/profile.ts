@@ -10,7 +10,7 @@ export const profile = {
   firstName: "Ilyas",
   initials: "AI",
   url: "https://personal-portfolio-baonix-dec04.brawny-bell-6576.chatgpt.site",
-  description: "the more you larp, the less you larp",
+  description: "Still becoming",
   summary: "SWE ",
   avatarUrl: "/ilyas-avatar.jpeg",
 } as const satisfies Profile;
