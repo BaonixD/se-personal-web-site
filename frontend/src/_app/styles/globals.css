@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --grid-line: rgb(37 99 235 / 0.055);
+  --grid-major: rgb(37 99 235 / 0.07);
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: #272b34;
+  --card: oklch(1 0 0);
+  --card-foreground: #272b34;
+  --popover: oklch(1 0 0);
+  --popover-foreground: #272b34;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f6f9;
+  --secondary-foreground: #343b49;
+  --muted: #f4f6f9;
+  --muted-foreground: #657083;
+  --accent: #eff5ff;
+  --accent-foreground: #1d4ed8;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e3e8f0;
+  --input: #e3e8f0;
+  --ring: #2563eb;
+}
+
+.dark {
+  --grid-line: rgb(139 180 255 / 0.07);
+  --grid-major: rgb(139 180 255 / 0.09);
+  --background: #171b22;
+  --foreground: #e8edf5;
+  --card: #1d222c;
+  --card-foreground: #e8edf5;
+  --popover: #1d222c;
+  --popover-foreground: #e8edf5;
+  --primary: #8bb4ff;
+  --primary-foreground: #14223d;
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: #a2adbf;
+  --accent: #202f49;
+  --accent-foreground: #a8c7ff;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #8bb4ff;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+.coordinate-grid {
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    128px 128px,
+    128px 128px,
+    32px 32px,
+    32px 32px;
+  background-position: center top;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 20%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 20%,
+    transparent 100%
+  );
+}
+
+#skills [class*="border-border"] {
+  transition:
+    border-color 160ms,
+    background-color 160ms;
+}
+
+#skills [class*="border-border"]:hover {
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+  background: var(--accent);
+}
+
+::selection {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 18%, var(--background));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #skills [class*="border-border"] {
+    transition: none;
+  }
+}
