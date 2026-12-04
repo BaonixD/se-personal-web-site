@@ -1,11 +1,17 @@
-import { Geist, Geist_Mono } from "next/font/google";
-export const geist = Geist({
-  subsets: ["latin"],
+import localFont from "next/font/local";
+
+export const geist = localFont({
+  src: "../../shared/assets/fonts/geist-variable.woff2",
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
 });
-export const geistMono = Geist_Mono({
-  subsets: ["latin"],
+
+export const geistMono = localFont({
+  src: "../../shared/assets/fonts/geist-mono-variable.woff2",
   variable: "--font-mono",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
 });
