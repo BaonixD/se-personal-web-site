@@ -73,8 +73,3 @@ Use `frontend/` as the project directory on your hosting service.
 - Edit projects in `frontend/src/entities/project/model/projects.ts`.
 - Edit achievements in `frontend/src/entities/achievement/model/achievements.ts`.
 - Put images and certificates in `frontend/public/`.
-
-## Credits
-
-Based on [BEknUur/portfolio](https://github.com/BEknUur/portfolio).
-The original [MIT license](LICENSE) is retained.
